@@ -187,7 +187,7 @@ class MainActivity : Activity() {
         val modelEt = EditText(this).apply {
             hint = "Model (default $DEFAULT_MODEL)"
             setSingleLine(true)
-            setText(prefs().getString("model", DEFAULT_MODEL))
+            setText(currentModel())
         }
         val box = LinearLayout(this)
         box.orientation = LinearLayout.VERTICAL
@@ -206,6 +206,17 @@ class MainActivity : Activity() {
             }
             .setNegativeButton("Cancel", null)
             .show()
+    }
+
+    // Old builds saved retired models (e.g. gemini-2.5-flash) on the device.
+    // Auto-migrate those to the current default.
+    private fun currentModel(): String {
+        val saved = prefs().getString("model", null)?.trim().orEmpty()
+        if (saved.isEmpty() || saved.startsWith("gemini-1") || saved.startsWith("gemini-2")) {
+            prefs().edit().putString("model", DEFAULT_MODEL).apply()
+            return DEFAULT_MODEL
+        }
+        return saved
     }
 
     private fun turn(role: String, text: String): JSONObject =
@@ -254,7 +265,7 @@ class MainActivity : Activity() {
     }
 
     private fun streamGemini(key: String, contents: JSONArray, onChunk: (String) -> Unit) {
-        val model = prefs().getString("model", DEFAULT_MODEL) ?: DEFAULT_MODEL
+        val model = currentModel()
         val url = URL(
             "https://generativelanguage.googleapis.com/v1beta/models/" +
                 "$model:streamGenerateContent?alt=sse")
@@ -280,6 +291,10 @@ class MainActivity : Activity() {
                     JSONObject(err).getJSONObject("error").getString("message")
                 } catch (e: Exception) {
                     err.take(300)
+                }
+                if (code == 404 && model != DEFAULT_MODEL) {
+                    prefs().edit().putString("model", DEFAULT_MODEL).apply()
+                    throw RuntimeException("Model \"$model\" is retired. Switched to $DEFAULT_MODEL — send again.")
                 }
                 throw RuntimeException("HTTP $code: $msg")
             }
