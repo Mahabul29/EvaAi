@@ -7,6 +7,9 @@ on:
     branches: [ main ]
   workflow_dispatch:   # lets you run it manually from GitHub mobile
 
+permissions:
+  contents: write   # needed to publish the release
+
 env:
   # Folder that contains settings.gradle(.kts). Change if your Android project is in a subfolder (e.g. "android").
   APP_DIR: .
@@ -49,9 +52,24 @@ jobs:
             gradle assembleDebug --stacktrace
           fi
 
-      - name: Upload APK
+      - name: Rename APK
+        run: |
+          APK=$(find . -path '*/build/outputs/apk/debug/*.apk' | head -n 1)
+          cp "$APK" EvaAi.apk
+
+      - name: Upload APK (workflow artifact)
         uses: actions/upload-artifact@v4
         with:
           name: EvaAi-debug-apk
-          path: ${{ env.APP_DIR }}/**/build/outputs/apk/debug/*.apk
+          path: EvaAi.apk
           if-no-files-found: error
+
+      - name: Publish APK to the "latest" release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: EvaAi latest APK
+          body: Latest debug APK built from main.
+          files: EvaAi.apk
+          make_latest: true

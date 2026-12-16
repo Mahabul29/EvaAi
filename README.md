@@ -2,6 +2,14 @@
 
 A streaming AI chat app built with Flask and the Google Gemini API.
 
+## Download Android APK
+
+[![Download APK](https://img.shields.io/badge/Download-EvaAi.apk-6c5ce7?style=for-the-badge&logo=android)](https://github.com/Mahabul29/EvaAi/releases/latest/download/EvaAi.apk)
+
+Direct link: https://github.com/Mahabul29/EvaAi/releases/latest/download/EvaAi.apk
+
+The APK is built automatically by GitHub Actions on every push to `main`. All releases: https://github.com/Mahabul29/EvaAi/releases
+
 ## Setup
 1. Get a free key at https://aistudio.google.com/apikey
 2. Set environment variables (see `.env.example`):
