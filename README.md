@@ -16,7 +16,7 @@ The Android app is standalone: it talks to the Gemini API directly, so **no serv
 1. Get a free key at https://aistudio.google.com/apikey
 2. Set environment variables (see `.env.example`):
    - `GEMINI_API_KEY` (required)
-   - `GEMINI_MODEL` (optional, default `gemini-2.5-flash`)
+   - `GEMINI_MODEL` (optional, default `gemini-3.5-flash-lite`)
    - `SECRET_KEY` (any random string)
 3. `pip install -r requirements.txt`
 4. `python app.py`

@@ -11,7 +11,6 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
-import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -26,7 +25,7 @@ import java.net.UnknownHostException
 class MainActivity : Activity() {
 
     companion object {
-        const val DEFAULT_MODEL = "gemini-2.5-flash"
+        const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
         const val SYSTEM_PROMPT =
             "You are EvaAi, a friendly and helpful AI assistant. " +
                 "Give clear, concise answers."
@@ -185,15 +184,25 @@ class MainActivity : Activity() {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             setText(prefs().getString("api_key", ""))
         }
-        val box = FrameLayout(this)
+        val modelEt = EditText(this).apply {
+            hint = "Model (default $DEFAULT_MODEL)"
+            setSingleLine(true)
+            setText(prefs().getString("model", DEFAULT_MODEL))
+        }
+        val box = LinearLayout(this)
+        box.orientation = LinearLayout.VERTICAL
         box.setPadding(dp(20), dp(8), dp(20), 0)
         box.addView(et)
+        box.addView(modelEt)
         AlertDialog.Builder(this)
             .setTitle("Gemini API key")
-            .setMessage("Get a free key at aistudio.google.com/apikey. It is stored only on this device.")
+            .setMessage("Get a free key at aistudio.google.com/apikey. It is stored only on this device. You can change the model below if Google retires it.")
             .setView(box)
             .setPositiveButton("Save") { _, _ ->
-                prefs().edit().putString("api_key", et.text.toString().trim()).apply()
+                prefs().edit()
+                    .putString("api_key", et.text.toString().trim())
+                    .putString("model", modelEt.text.toString().trim().ifEmpty { DEFAULT_MODEL })
+                    .apply()
             }
             .setNegativeButton("Cancel", null)
             .show()
