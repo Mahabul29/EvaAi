@@ -13,11 +13,6 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
-
-        val evaUrl = System.getenv("EVA_URL")?.takeIf { it.isNotBlank() }
-            ?: (project.findProperty("EVA_URL") as String?)
-            ?: "https://example.com"
-        buildConfigField("String", "EVA_URL", "\"$evaUrl\"")
     }
 
     buildTypes {
@@ -32,8 +27,5 @@ android {
     }
     kotlinOptions {
         jvmTarget = "17"
-    }
-    buildFeatures {
-        buildConfig = true
     }
 }

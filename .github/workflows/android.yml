@@ -44,9 +44,6 @@ jobs:
 
       - name: Build debug APK
         working-directory: ${{ env.APP_DIR }}
-        env:
-          # Set this in repo Settings > Secrets and variables > Actions > Variables
-          EVA_URL: ${{ vars.EVA_URL }}
         run: |
           if [ -f ./gradlew ]; then
             chmod +x ./gradlew

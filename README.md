@@ -10,7 +10,7 @@ Direct link: https://github.com/Mahabul29/EvaAi/releases/latest/download/EvaAi.a
 
 The APK is built automatically by GitHub Actions on every push to `main`. All releases: https://github.com/Mahabul29/EvaAi/releases
 
-The Android app is a lightweight wrapper that opens your deployed EvaAi site. To point it at your site, add a repository **variable** named `EVA_URL` (Settings → Secrets and variables → Actions → Variables), e.g. `https://your-app.koyeb.app`, then re-run the build.
+The Android app is standalone: it talks to the Gemini API directly, so **no server is needed**. On first launch, paste your free Gemini API key (https://aistudio.google.com/apikey). The key is stored only on your device.
 
 ## Setup
 1. Get a free key at https://aistudio.google.com/apikey
