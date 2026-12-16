@@ -11,7 +11,7 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "eva-ai-dev-secret")
 
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 SYSTEM_PROMPT = (
     "You are EvaAi, a friendly and helpful AI assistant. "
     "Give clear, concise answers and use markdown when it helps."
